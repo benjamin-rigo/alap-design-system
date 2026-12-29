@@ -4,4 +4,4 @@ A design system you can try out in the browser. Set density, spacing, type, corn
 
 Live page: https://benjamin-rigo.github.io/alap-design-system/
 
-`index.html` is the built page, with no dependencies apart from Google Fonts. Your settings are saved in your own browser.
+`docs/index.html` is the built page, with no dependencies apart from Google Fonts. Your settings are saved in your own browser.

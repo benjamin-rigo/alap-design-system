@@ -505,7 +505,7 @@ const DEF={theme:vt,n:1,rb:1,brand:'',on:'',light:PER,dark:{...PER,lum:.6},r:'16
 // a két erősebb vastagság; a szöveg mindig 400
 const FW={light:[400,500],medium:[500,600],bold:[600,700]};
 // minden layoutnak saját induló jelleme van
-const DL={web:{r:'24',ratio:'1.333'},daw:{r:'8'}},def=k=>({...DEF,...DL[k]});
+const BR={theme:'dark',brand:'#6044c5',on:'oc',font:'Instrument Sans',bw:'0',light:{...PER,tint:0},dark:{...DEF.dark,tint:0},dn:3,r:'32',pb:'1',pf:'1'},DL={mobil:{cs:1,bs:1},web:{cs:-1},daw:{dn:0,fs:'12',r:'24',pf:'0'}},def=k=>der({...DEF,...BR,...DL[k]});
 const FONTS={Inter:'Inter','Instrument Sans':'"Instrument Sans"','IBM Plex Sans':'"IBM Plex Sans"','Rendszer betű':'system-ui'},fname=s=>s.replace('Rendszer betű','System font');
 const FSMIN={mobil:14},flo=(k,s)=>+s.fs<FSMIN[k]?{...s,fs:FSMIN[k]+''}:s;
 const LAY=['r','dn','gs','cs','cl','bs','pb','bl','pf','fl','den','pad','icon','gap','gr','gx','inn','pg','fs','ratio'];
@@ -649,7 +649,7 @@ const FEL=['bg','surface','control','hover','pressed'],PAIRS=[
 ['Tracks and groups',[...[1,2,3,4,5].map(i=>['lane-'+i,'Group '+i]),['text','Label on them',4.5,['lane-1','lane-2','lane-3','lane-4','lane-5']]]],
 ...[['open','Opening'],['one','First card'],['two','Last card'],['close','Closing'],['mark','Bank card']].map(([k,n])=>['Area: '+n,[[k+'-bg','Background'],[k+'-text','Text',4.5,[k+'-bg',k+'-subtle',k+'-pressed']],[k+'-muted','Muted text',4.5,[k+'-bg']],[k+'-border','Control border',3,[k+'-bg']],[k+'-act','Button'],[k+'-on','Label on it',4.5,[k+'-act',k+'-act-h',k+'-act-a']]]])],
 worst=(c,k,on)=>Math.min(...on.map(b=>cr(c[k],c[b])));
-const TY={asztali:'Desktop app',mobil:'Mobile app',web:'Website',daw:'DAW'};let state=DEF,hist=[],typ='asztali',all=Object.fromEntries(Object.keys(TY).map(k=>[k,def(k)]));const scr={asztali:'a',mobil:'m'},cur=()=>({web:'c',daw:'d'})[typ]||scr[typ],snap=()=>({typ,scr:{...scr},all:{...all,[typ]:state}}),back=q=>{all=q.all;typ=q.typ;Object.assign(scr,q.scr);state={...all[typ],theme:state.theme};draw()},eqv=(a,b)=>JSON.stringify({...a,theme:0})===JSON.stringify({...b,theme:0});const view=th=>({...state,...state[th],theme:th});
+const TY={asztali:'Desktop app',mobil:'Mobile app',web:'Website',daw:'DAW'};let state=def('asztali'),hist=[],typ='asztali',all=Object.fromEntries(Object.keys(TY).map(k=>[k,def(k)]));const scr={asztali:'a',mobil:'m'},cur=()=>({web:'c',daw:'d'})[typ]||scr[typ],snap=()=>({typ,scr:{...scr},all:{...all,[typ]:state}}),back=q=>{all=q.all;typ=q.typ;Object.assign(scr,q.scr);state={...all[typ],theme:state.theme};draw()},eqv=(a,b)=>JSON.stringify({...a,theme:0})===JSON.stringify({...b,theme:0});const view=th=>({...state,...state[th],theme:th});
 const FAM={neutral:'Neutral',accent:'Accent',danger:'Danger',success:'Success',warning:'Warning'};
 // 12 fokozat családonként: 1-5 felületek, 6 elválasztó, 7 letiltott, 8 vezérlő kerete, 9-10-11 kitöltés alap/rámutatás/lenyomva, 11-12 szöveg
 // stílusreceptek: viszonyokat tárolnak, nem kész színeket; a márkaszín [L,C,h] a bemenet, minden más ebből és a háttérből számolódik

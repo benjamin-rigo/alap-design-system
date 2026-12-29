@@ -1,5 +1,6 @@
 *
 !.gitignore
-!.nojekyll
 !README.md
-!index.html
+!docs/
+!docs/index.html
+!docs/.nojekyll
